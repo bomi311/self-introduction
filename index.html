@@ -1,401 +1,299 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="김보미의 개인 자기소개 웹사이트">
-    <title>김보미 | About me</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="김보미의 자기소개 웹사이트">
+  <title>김보미 | 자기소개</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:,">
-    <script src="script.js" defer></script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body id="top">
 
 <div class="wrap">
 
-    <!-- 상단 메뉴 -->
-    <header>
-        <a class="brand" href="#top">Kim Bomi.</a>
+  <header>
+    <a class="brand" href="#top">BOMI</a>
 
-        <nav aria-label="주 메뉴">
-            <a href="#about" data-en="About">소개</a>
-            <a href="#stories" data-en="Experience">경험</a>
-            <a href="#interests" data-en="Interests">취미</a>
-            <a href="#contact" data-en="Contact">연락</a>
-        </nav>
+    <nav aria-label="주 메뉴">
+      <a href="#about" data-en="About">소개</a>
+      <a href="#stories" data-en="Experience">경험</a>
+      <a href="#values" data-en="Values">가치관</a>
+      <a href="#interests" data-en="Interests">관심사</a>
+      <a href="#contact" data-en="Contact">연락처</a>
+    </nav>
 
-        <div class="controls">
-            <button id="language-toggle" type="button">EN</button>
-            <button id="theme-toggle" type="button"
-                    aria-label="다크모드"
-                    aria-pressed="false">☾</button>
+    <div class="controls">
+      <button id="language-toggle" type="button" aria-label="영어로 변경">EN</button>
+      <button id="theme-toggle" type="button" aria-label="다크모드" aria-pressed="false">☾</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 첫 화면 -->
+    <section class="hero" id="about">
+
+      <div class="hero-photo">
+        <img src="profile.jpg" alt="김보미 프로필 사진">
+      </div>
+
+      <div class="hero-text">
+        <p class="eyebrow" data-en="HELLO, I'M BOMI KIM">안녕하세요, 김보미입니다.</p>
+
+        <h1>
+          <span data-en="I like understanding things deeply,">궁금한 것은 깊이 알아가고,</span><br>
+          <em data-en="and I enjoy life as I go.">일상은 즐겁게 살아가고 싶습니다.</em>
+        </h1>
+
+        <p class="intro-main"
+           data-en="I enjoy trying new things, meeting people, and learning how things work. When I work, I prefer to finish early enough to leave time for a final review.">
+          새로운 것을 경험하고 사람들과 어울리는 것을 좋아합니다.
+          한 번 관심이 생긴 분야는 원리가 이해될 때까지 알아보는 편이고,
+          맡은 일은 미리 마무리해서 검토할 시간을 남겨 두는 방식을 선호합니다.
+        </p>
+
+        <div class="hero-meta">
+          <span data-en="22 years old">22세</span>
+          <span data-en="Curious">호기심</span>
+          <span data-en="Responsible">책임감</span>
+          <span data-en="Enjoys new experiences">새로운 경험</span>
         </div>
-    </header>
-
-    <main>
-
-        <!-- 자기소개 -->
-        <section class="hero" id="home">
-
-            <div class="intro">
-                <p class="greeting" data-en="Hello, I'm Bomi Kim.">
-                    안녕하세요, 김보미입니다.
-                </p>
-
-                <h1>
-                    <span data-en="Enjoy life,">인생은 재미있게,</span><br>
-                    <em data-en="get things done.">일은 확실하게.</em>
-                </h1>
-
-                <p class="description"
-                   data-en="I enjoy new experiences and explore things that make me curious. I want to be fun to be around and dependable at work.">
-                    새로운 경험을 좋아하고 궁금한 것은 끝까지 파고듭니다.
-                    함께할 때는 유쾌하게, 일할 때는 책임감 있게 행동하는
-                    사람이 되고 싶습니다.
-                </p>
-            </div>
-
-            <aside class="profile">
-                <p class="small-label">ABOUT ME</p>
-
-                <h2 data-en="Bomi Kim">김보미</h2>
-
-                <p data-en="22 years old">22세</p>
-
-                <p data-en="Curiosity, humor, and responsibility">
-                    호기심, 유쾌함 그리고 책임감
-                </p>
-
-                <a href="#about" data-en="More about me">
-                    나에 대해 더 알아보기
-                </a>
-            </aside>
-
-        </section>
-
-
-        <!-- 세 가지 경험 -->
-        <section id="stories">
-
-            <div class="section-head">
-                <h2 data-en="Three experiences that define me">
-                    나를 보여 주는 세 가지 경험
-                </h2>
-            </div>
-
-            <div class="stories-grid">
-
-                <!-- 경험 1 -->
-                <article class="story">
-
-                    <span class="number">01</span>
-
-                    <h3 data-en="Curiosity and persistence">
-                        탐구심과 끈기
-                    </h3>
-
-                    <p class="story-title"
-                       data-en="I keep exploring what makes me curious.">
-                        궁금한 것은 쉽게 놓지 않습니다.
-                    </p>
-
-                    <dl>
-                        <dt data-en="Situation">상황</dt>
-                        <dd data-en="I encountered challenging math problems in high school.">
-                            고등학교 시절 쉽게 해결되지 않는 수학 문제를
-                            마주했습니다.
-                        </dd>
-
-                        <dt data-en="Action">행동</dt>
-                        <dd data-en="Rather than checking the answers immediately, I spent over an hour exploring different approaches or returned to the problem later.">
-                            해설을 바로 확인하지 않고 한 시간 이상 고민하거나,
-                            다른 문제를 푼 뒤 다시 돌아와 해결 방법을 찾았습니다.
-                        </dd>
-
-                        <dt data-en="Result">결과</dt>
-                        <dd data-en="Given enough time, I could independently solve problems that initially seemed difficult.">
-                            충분한 시간이 주어지면 처음에는 풀지 못했던
-                            문제도 스스로 해결할 수 있었습니다.
-                        </dd>
-                    </dl>
-
-                    <div class="evidence">
-                        <strong data-en="Evidence">근거</strong>
-                        <p data-en="During my first two years of high school, I mostly earned the highest math grade band while studying mainly with a basic mathematics textbook.">
-                            고등학교 1~2학년 당시 개념원리를 중심으로
-                            공부하면서도 대부분 수학 1등급을 받았습니다.
-                        </p>
-                    </div>
-
-                </article>
-
-
-                <!-- 경험 2 -->
-                <article class="story">
-
-                    <span class="number">02</span>
-
-                    <h3 data-en="Responsibility and precision">
-                        책임감과 정확성
-                    </h3>
-
-                    <p class="story-title"
-                       data-en="I make sure to finish what I start.">
-                        맡은 일은 제대로 마무리합니다.
-                    </p>
-
-                    <dl>
-                        <dt data-en="Situation">상황</dt>
-                        <dd data-en="My team had to complete a project within two to three weeks.">
-                            2~3주라는 제한된 기간 안에 팀 프로젝트를
-                            완성해야 했습니다.
-                        </dd>
-
-                        <dt data-en="Action">행동</dt>
-                        <dd data-en="I set an internal deadline two to three days before the official deadline and managed our schedule accordingly.">
-                            실제 제출일보다 2~3일 앞서 내부 마감일을
-                            설정하고 전체 일정을 관리했습니다.
-                        </dd>
-
-                        <dt data-en="Result">결과</dt>
-                        <dd data-en="We secured time to review and revise our work and respond to unexpected issues.">
-                            결과물을 검토하고 수정할 시간을 확보했으며,
-                            예상하지 못한 변수에도 대응할 수 있었습니다.
-                        </dd>
-                    </dl>
-
-                    <div class="evidence">
-                        <strong data-en="Evidence">근거</strong>
-                        <p data-en="We completed the project on time at a reasonable level of quality while keeping our weekends available for rest.">
-                            팀원들이 주말에 휴식을 취할 여유를 확보하면서도
-                            일정 수준의 완성도를 갖춘 결과물을 기한 내에 제작했습니다.
-                        </p>
-                    </div>
-
-                </article>
-
-
-                <!-- 경험 3 -->
-                <article class="story">
-
-                    <span class="number">03</span>
-
-                    <h3 data-en="Leadership and teamwork">
-                        리더십과 협업
-                    </h3>
-
-                    <p class="story-title"
-                       data-en="I help my team move forward together.">
-                        함께 성장하고 결과를 만들어 갑니다.
-                    </p>
-
-                    <dl>
-                        <dt data-en="Situation">상황</dt>
-                        <dd data-en="Some team members struggled with their tasks or became unavailable during projects.">
-                            팀원이 업무 수행에 어려움을 겪거나
-                            일부 인원이 빠지는 상황이 발생했습니다.
-                        </dd>
-
-                        <dt data-en="Action">행동</dt>
-                        <dd data-en="I quickly reassigned tasks according to each member's abilities and handled difficult unfinished tasks myself.">
-                            팀원의 업무 수행 능력에 맞춰 역할을 빠르게
-                            재조정하고 어려운 업무는 직접 처리했습니다.
-                        </dd>
-
-                        <dt data-en="Result">결과</dt>
-                        <dd data-en="We reduced confusion and completed our work more efficiently.">
-                            역할 분담 과정의 혼란을 줄이고
-                            결과물 제작 속도를 높일 수 있었습니다.
-                        </dd>
-                    </dl>
-
-                    <div class="evidence">
-                        <strong data-en="Evidence">근거</strong>
-                        <p data-en="Even with fewer team members, we completed the project on time and secured time for final review.">
-                            일부 팀원이 빠지는 상황에서도 프로젝트를
-                            기한 내에 완성하고 최종 검토 시간까지 확보했습니다.
-                        </p>
-                    </div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- 성격과 가치관 -->
-        <section id="about" class="lower">
-
-            <div class="section-head">
-                <h2 data-en="A little more about me">나라는 사람</h2>
-            </div>
-
-            <div class="about-grid">
-
-                <div>
-                    <p data-en="I feel happy when I discover delicious food, start something new, or spend time talking with friends. When something interests me, I tend to explore it deeply.">
-                        맛있는 음식을 발견하거나 새로운 일을 시작할 때,
-                        친구들과 시간 가는 줄 모르고 대화할 때 행복합니다.
-                        관심이 생긴 분야는 깊이 파고드는 편입니다.
-                    </p>
-
-                    <p data-en="I value understanding concepts rather than simply memorizing answers. When working with others, I try to offer hints and help them find their own solutions.">
-                        공부할 때는 정답을 외우기보다 원리를 이해하는 것을
-                        좋아합니다. 협업할 때도 정답을 바로 알려주기보다
-                        상대방이 스스로 해결할 수 있도록 돕는 편입니다.
-                    </p>
-
-                    <p data-en="At my part-time job, I arrived at least ten minutes early, sometimes thirty to forty minutes early, to prepare for work.">
-                        아르바이트를 할 때는 최소 10분,
-                        빠르면 30~40분 일찍 도착해 업무를 준비했습니다.
-                        맡은 일을 마무리하고 퇴근하는 것을 중요하게 생각합니다.
-                    </p>
-                </div>
-
-                <div class="values">
-
-                    <h3 data-en="What matters to me">
-                        내가 중요하게 생각하는 것
-                    </h3>
-
-                    <dl>
-                        <dt data-en="Growth">성장</dt>
-                        <dd data-en="Learning and becoming better through new experiences.">
-                            배움과 새로운 경험을 통해 발전하는 것.
-                        </dd>
-
-                        <dt data-en="Freedom">자유</dt>
-                        <dd data-en="Being able to choose the life I want.">
-                            원하는 삶을 스스로 선택하는 것.
-                        </dd>
-
-                        <dt data-en="Financial security">경제적 여유</dt>
-                        <dd data-en="Having the means to enjoy life and new experiences.">
-                            좋아하는 경험을 마음껏 즐길 수 있는 기반.
-                        </dd>
-
-                        <dt data-en="Relationships">인간관계</dt>
-                        <dd data-en="Trust, honesty, consideration, respect, and fun.">
-                            신뢰, 솔직함, 배려, 예의 그리고 재미.
-                        </dd>
-                    </dl>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- 취미와 관심사 -->
-        <section id="interests" class="lower">
-
-            <div class="section-head">
-                <h2 data-en="Things I enjoy">좋아하는 것들</h2>
-            </div>
-
-            <div class="interests-grid">
-
-                <article>
-                    <h3 data-en="Cooking">요리</h3>
-                    <p data-en="Trying new recipes and making delicious meals.">
-                        새로운 레시피에 도전하고 맛있는 음식 만들기.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 data-en="Baking">베이킹</h3>
-                    <p data-en="Making desserts from scratch.">
-                        직접 재료를 준비해 디저트 만들기.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 data-en="Exploring restaurants">맛집 탐방</h3>
-                    <p data-en="Discovering hidden restaurants and trying new food.">
-                        숨겨진 맛집을 발견하고 새로운 음식 경험하기.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 data-en="TV shows and webtoons">드라마와 웹툰</h3>
-                    <p data-en="Getting immersed in interesting stories.">
-                        재미있는 이야기에 몰입하는 시간.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 data-en="Talking with friends">친구들과 수다</h3>
-                    <p data-en="Enjoying conversations that make time fly.">
-                        시간 가는 줄 모르고 이야기하기.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 data-en="Meeting new people">새로운 사람 만나기</h3>
-                    <p data-en="Listening to different perspectives and sharing experiences.">
-                        다양한 생각과 경험을 나누기.
-                    </p>
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- 미래 목표 -->
-        <section id="future" class="lower">
-
-            <div class="section-head">
-                <h2 data-en="My future">앞으로의 나</h2>
-            </div>
-
-            <p class="future-title"
-               data-en="Living freely and enjoying life.">
-                경제적으로 여유롭고 인생을 즐기는 사람.
-            </p>
-
-            <p data-en="I want to keep growing, make my own choices, and enjoy new experiences with the people I care about.">
-                계속 성장하면서 내가 원하는 삶을 선택하고,
-                좋아하는 사람들과 새로운 경험을 즐기며 살아가고 싶습니다.
-            </p>
-
-        </section>
-
-    </main>
-
-
-    <!-- 연락처 -->
-    <footer id="contact">
+      </div>
+
+    </section>
+
+    <!-- 짧은 소개 -->
+    <section class="summary">
+
+      <div class="summary-item">
+        <h2 data-en="How I study">배울 때</h2>
+        <p data-en="I try to understand the reason behind something instead of memorizing only the answer.">
+          정답만 외우기보다 왜 그런지 이해하는 쪽을 더 중요하게 생각합니다.
+        </p>
+      </div>
+
+      <div class="summary-item">
+        <h2 data-en="How I work">일할 때</h2>
+        <p data-en="I like finishing before the deadline so I can review and improve the result.">
+          마감 직전까지 끌기보다 먼저 끝내고 결과를 검토하는 방식을 좋아합니다.
+        </p>
+      </div>
+
+      <div class="summary-item">
+        <h2 data-en="How I work with others">함께할 때</h2>
+        <p data-en="I try to reduce confusion, adjust roles when needed, and help the team move forward.">
+          상황에 따라 역할을 조정하고 혼란을 줄이면서 팀이 끝까지 갈 수 있게 돕습니다.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- 경험 -->
+    <section id="stories" class="section-block">
+      <div class="section-head">
+        <h2 data-en="Experience">경험</h2>
+        <p data-en="Three experiences that show how I learn and work">
+          제가 배우고 일하는 방식을 보여 주는 세 가지 경험
+        </p>
+      </div>
+
+      <article class="story">
+        <div class="story-title">
+          <h3 data-en="Curiosity and persistence">탐구심과 끈기</h3>
+        </div>
+
+        <dl>
+          <dt data-en="Situation">상황</dt>
+          <dd data-en="In high school, I often faced math problems that were not easy to solve right away.">
+            고등학교 시절 쉽게 풀리지 않는 수학 문제를 자주 마주했습니다.
+          </dd>
+
+          <dt data-en="Action">행동</dt>
+          <dd data-en="Instead of checking the solution immediately, I spent over an hour thinking about the problem or returned to it after solving other questions.">
+            해설을 바로 보지 않고 한 시간 넘게 고민하거나,
+            다른 문제를 푼 뒤 다시 돌아와 해결 방법을 찾았습니다.
+          </dd>
+
+          <dt data-en="Result">결과</dt>
+          <dd data-en="With enough time, I was able to solve problems I could not handle at first on my own.">
+            시간이 충분하면 처음에 못 풀었던 문제도 스스로 해결할 수 있었습니다.
+          </dd>
+        </dl>
+
+        <div class="evidence">
+          <strong data-en="Evidence">근거</strong>
+          <p data-en="During the first two years of high school, I mostly earned the highest math grade band while studying mainly with a basic textbook.">
+            고등학교 1~2학년 때 개념원리를 중심으로 공부하면서도
+            대부분 수학 1등급을 받았습니다.
+          </p>
+        </div>
+      </article>
+
+      <article class="story">
+        <div class="story-title">
+          <h3 data-en="Responsibility and planning">책임감과 일정 관리</h3>
+        </div>
+
+        <dl>
+          <dt data-en="Situation">상황</dt>
+          <dd data-en="My team had about two to three weeks to complete a project.">
+            2~3주 안에 팀 프로젝트를 완성해야 했습니다.
+          </dd>
+
+          <dt data-en="Action">행동</dt>
+          <dd data-en="I set an internal deadline two to three days before the real deadline and managed the schedule around it.">
+            실제 제출일보다 2~3일 앞서 팀 내부 마감일을 정하고
+            그 기준에 맞춰 일정을 관리했습니다.
+          </dd>
+
+          <dt data-en="Result">결과</dt>
+          <dd data-en="We secured time to review and revise the work before submitting it.">
+            제출 전에 결과물을 검토하고 수정할 시간을 확보할 수 있었습니다.
+          </dd>
+        </dl>
+
+        <div class="evidence">
+          <strong data-en="Evidence">근거</strong>
+          <p data-en="We completed the project on time with a reasonable level of quality and still had enough room for the team to rest over the weekend.">
+            팀원들이 주말에 쉴 시간을 남기면서도
+            일정 수준의 결과물을 기한 내에 완성했습니다.
+          </p>
+        </div>
+      </article>
+
+      <article class="story">
+        <div class="story-title">
+          <h3 data-en="Leadership and teamwork">리더십과 협업</h3>
+        </div>
+
+        <dl>
+          <dt data-en="Situation">상황</dt>
+          <dd data-en="During a project, some team members struggled with their tasks or became unavailable.">
+            프로젝트 중 팀원이 맡은 업무에 어려움을 겪거나
+            일부 인원이 빠지는 상황이 생겼습니다.
+          </dd>
+
+          <dt data-en="Action">행동</dt>
+          <dd data-en="I reassigned tasks based on each member's ability and handled difficult unfinished work myself when needed.">
+            팀원마다 할 수 있는 업무를 고려해 역할을 다시 나누고,
+            필요한 경우 어려운 업무는 직접 맡았습니다.
+          </dd>
+
+          <dt data-en="Result">결과</dt>
+          <dd data-en="The team reduced confusion and completed the work more efficiently.">
+            역할 분담의 혼란이 줄었고 결과물 제작도 더 빠르게 진행됐습니다.
+          </dd>
+        </dl>
+
+        <div class="evidence">
+          <strong data-en="Evidence">근거</strong>
+          <p data-en="Even with fewer team members, we completed the project by the deadline and still had time for a final review.">
+            인원이 줄어든 상황에서도 기한 내에 프로젝트를 마치고
+            최종 검토까지 할 수 있었습니다.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 가치관 -->
+    <section id="values" class="section-block">
+      <div class="section-head">
+        <h2 data-en="Values">가치관</h2>
+      </div>
+
+      <div class="two-column">
+        <div>
+          <h3 data-en="What matters to me">내가 중요하게 생각하는 것</h3>
+          <p data-en="Growth, freedom, and financial security matter to me. I want to keep learning, make my own choices, and have the means to enjoy new experiences.">
+            성장, 자유, 경제적 여유를 중요하게 생각합니다.
+            꾸준히 배우면서 내가 원하는 선택을 할 수 있고,
+            비용 때문에 새로운 경험을 포기하지 않는 삶을 원합니다.
+          </p>
+        </div>
 
         <div>
-            <h2 data-en="Contact">연락처</h2>
+          <h3 data-en="In relationships">사람을 대할 때</h3>
+          <p data-en="I value trust, honesty, consideration, respect, and a sense of humor.">
+            신뢰와 솔직함, 배려와 예의,
+            그리고 함께 있을 때 편안하고 즐거운 분위기를 중요하게 생각합니다.
+          </p>
+        </div>
+      </div>
+    </section>
 
-            <div class="email-area">
-                <a id="email" href="mailto:bomik311@gmail.com">
-                    bomik311@gmail.com
-                </a>
+    <!-- 관심사 -->
+    <section id="interests" class="section-block">
+      <div class="section-head">
+        <h2 data-en="Interests">관심사</h2>
+      </div>
 
-                <button id="copy-email" type="button"
-                        data-en="Copy email">
-                    이메일 복사
-                </button>
-            </div>
-
-            <p id="copy-message" role="status" aria-live="polite"></p>
+      <div class="interests-grid">
+        <div class="interest-card">
+          <h3 data-en="Cooking and baking">요리와 베이킹</h3>
+          <p data-en="I enjoy finding new recipes and trying them myself.">
+            새로운 레시피를 찾고 직접 만들어 보는 과정을 좋아합니다.
+          </p>
         </div>
 
-        <p class="copyright">© 2026 Kim Bomi.</p>
+        <div class="interest-card">
+          <h3 data-en="Food and new places">미식과 공간 탐방</h3>
+          <p data-en="I enjoy visiting new places and trying unfamiliar food.">
+            가 보지 않은 곳을 찾아가고 새로운 음식을 경험하는 것을 즐깁니다.
+          </p>
+        </div>
 
-    </footer>
+        <div class="interest-card">
+          <h3 data-en="Conversation and exchange">소통과 교류</h3>
+          <p data-en="I like talking with people and hearing different perspectives.">
+            사람들과 대화하고 서로 다른 생각을 듣는 것을 좋아합니다.
+          </p>
+        </div>
+
+        <div class="interest-card">
+          <h3 data-en="Learning new things">새로운 분야의 탐색</h3>
+          <p data-en="When I discover a new subject, I like learning how it works.">
+            처음 접하는 분야에 관심이 생기면 그 원리를 찾아보는 편입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 목표 -->
+    <section id="future" class="section-block">
+      <div class="section-head">
+        <h2 data-en="Looking ahead">지향하는 삶</h2>
+      </div>
+
+      <p class="future-text"
+         data-en="I want to be someone people can trust at work and enjoy being around, while living a life I can choose for myself.">
+        함께 일할 때는 믿을 수 있고, 함께 지낼 때는 즐거운 사람이 되고 싶습니다.
+        경제적으로 여유를 갖고 원하는 경험을 하며 살아가는 것이 목표입니다.
+      </p>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <div>
+      <h2 data-en="Contact">연락처</h2>
+
+      <div class="email-row">
+        <a id="email" href="mailto:bomik311@gmail.com">bomik311@gmail.com</a>
+        <button id="copy-email" type="button" data-en="Copy email">이메일 복사</button>
+      </div>
+
+      <p id="copy-message" role="status" aria-live="polite"></p>
+    </div>
+
+    <p class="copyright">© 2026 BOMI KIM</p>
+  </footer>
 
 </div>
 
-<!-- 맨 위로 이동 -->
 <a id="back-top" href="#top" aria-label="맨 위로 이동">↑</a>
 
 </body>
