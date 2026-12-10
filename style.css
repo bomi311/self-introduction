@@ -1,571 +1,451 @@
-
-/* 기본 색상 */
-
 :root {
-    color-scheme: light;
+  color-scheme: light;
 
-    --background: #f8f7f3;
-    --text: #292c30;
-    --muted: #64676b;
-    --accent: #435d78;
-    --line: #d8d7d1;
-    --surface: #eeede7;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --soft: #eef3f8;
+  --text: #1f2a37;
+  --muted: #5c6b7a;
+  --accent: #2a5d90;
+  --line: #d9e2ec;
+  --shadow: 0 10px 30px rgba(31, 42, 55, 0.06);
 }
-
-
-/* 다크모드 */
 
 body[data-theme="dark"] {
-    color-scheme: dark;
+  color-scheme: dark;
 
-    --background: #1d2024;
-    --text: #e8e8e5;
-    --muted: #b5b8bd;
-    --accent: #a5bfdc;
-    --line: #41454a;
-    --surface: #292d32;
+  --bg: #111822;
+  --surface: #182230;
+  --soft: #223244;
+  --text: #eef3f8;
+  --muted: #bcc8d6;
+  --accent: #9ec9f3;
+  --line: #33475c;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
 }
 
-
-/* 전체 기본 설정 */
-
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-
-    font-family: "Pretendard", "Noto Sans KR",
-                 "Malgun Gothic", sans-serif;
-
-    font-size: 14px;
-    line-height: 1.65;
-    word-break: keep-all;
-    overflow-wrap: break-word;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.7 "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .wrap {
-    width: min(1120px, 90%);
-    margin: 0 auto;
+  width: min(1120px, 92%);
+  margin: 0 auto;
 }
 
-a {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-button {
-    font: inherit;
-    cursor: pointer;
-    color: var(--text);
-}
-
-button:focus-visible,
-a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 5px;
-}
-
-p {
-    margin: 8px 0;
-}
-
-section {
-    scroll-margin-top: 24px;
+h1, h2, h3, p, dl, dd {
+  margin: 0;
 }
 
 h1, h2, h3 {
-    line-height: 1.4;
+  line-height: 1.35;
 }
 
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
 
-/* 상단 메뉴 */
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--soft);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+section {
+  scroll-margin-top: 24px;
+}
+
+/* header */
 
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-
-    padding: 17px 0;
-    gap: 20px;
-    border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 0 18px;
 }
 
 .brand {
-    font-family: Georgia, serif;
-    font-size: 25px;
-    font-weight: bold;
-    color: var(--text);
-    letter-spacing: -1px;
+  font: 800 26px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: var(--text);
+  text-decoration: none;
 }
 
-nav {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
+nav,
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 26px;
 }
 
 nav a {
-    color: var(--muted);
-    font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
 }
 
 nav a:hover {
-    color: var(--accent);
+  color: var(--accent);
+  text-decoration: underline;
 }
 
 .controls {
-    display: flex;
-    gap: 8px;
-    align-items: center;
+  gap: 8px;
 }
 
 .controls button {
-    min-width: 36px;
-    height: 32px;
-
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-
-    font-size: 13px;
-}
-
-.controls button:hover {
-    background: var(--surface);
+  min-width: 36px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
 }
 
 #theme-toggle {
-    font-size: 21px;
-    line-height: 1;
+  font-size: 18px;
+  line-height: 1;
 }
 
-
-/* 첫 화면 소개 */
+/* hero */
 
 .hero {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    align-items: center;
-    gap: 40px;
-
-    padding: 28px 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
 }
 
-.greeting {
-    font-size: 14px;
-    color: var(--muted);
+.hero-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
 }
 
 .hero h1 {
-    margin: 10px 0 14px;
-    font-size: clamp(32px, 4vw, 47px);
-    font-weight: 700;
-    letter-spacing: -2px;
-    line-height: 1.22;
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -1.6px;
+  margin-bottom: 14px;
 }
 
 .hero h1 em {
-    color: var(--accent);
-    font-style: normal;
+  color: var(--accent);
+  font-style: normal;
 }
 
-.description {
-    max-width: 580px;
-    color: var(--muted);
+.intro-main {
+  max-width: 720px;
 }
 
-.profile {
-    padding: 8px 0 8px 25px;
-    border-left: 1px solid var(--line);
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.small-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--muted);
+.hero-meta span {
+  padding: 8px 12px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
-.profile h2 {
-    font-size: 23px;
-    margin: 5px 0;
+/* summary */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
 }
 
-.profile p {
-    color: var(--muted);
-    font-size: 13px;
+.summary-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
 }
 
-.profile a {
-    display: inline-block;
-    margin-top: 8px;
-    font-size: 12px;
-    text-decoration: underline;
+.summary-item h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
 }
 
+.summary-item p {
+  color: var(--muted);
+  font-size: 14px;
+}
 
-/* 섹션 제목 */
+/* section common */
+
+.section-block {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
 
 .section-head {
-    border-top: 1px solid var(--line);
-    padding: 15px 0 10px;
-    margin-bottom: 8px;
+  margin-bottom: 18px;
 }
 
 .section-head h2 {
-    margin: 0;
-    font-size: 21px;
-    letter-spacing: -0.7px;
+  font-size: 24px;
+  margin-bottom: 6px;
 }
 
-
-/* 경험 3개 */
-
-.stories-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.section-head p {
+  color: var(--muted);
 }
 
-.story {
-    min-width: 0;
-    padding: 0 22px;
-    display: flex;
-    flex-direction: column;
-}
-
-.story:first-child {
-    padding-left: 0;
-}
-
-.story:last-child {
-    padding-right: 0;
-}
+/* stories */
 
 .story + .story {
-    border-left: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
 }
 
-.number {
-    font-family: Georgia, serif;
-    font-size: 15px;
-    font-style: italic;
-    color: var(--accent);
+.story-title h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
 }
 
-.story h3 {
-    margin: 5px 0;
-    font-size: 19px;
-    letter-spacing: -0.5px;
-}
-
-.story-title {
-    font-size: 13px;
-    color: var(--muted);
-    margin: 3px 0 12px;
-}
-
-dl {
-    margin: 0;
+.story dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 14px;
+  font-size: 14px;
 }
 
 .story dt {
-    font-size: 12px;
-    color: var(--accent);
-    font-weight: bold;
-    margin-bottom: 2px;
-}
-
-.story dd {
-    font-size: 13px;
-    margin: 0 0 9px;
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .evidence {
-    border-top: 1px solid var(--line);
-    padding-top: 9px;
-    margin-top: auto;
-
-    font-size: 13px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
 }
 
 .evidence strong {
-    color: var(--accent);
-    font-size: 12px;
+  display: block;
+  color: var(--accent);
+  margin-bottom: 4px;
 }
 
-.evidence p {
-    margin: 4px 0;
+/* values */
+
+.two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
-
-/* 자기소개와 가치관 */
-
-.lower {
-    margin-top: 38px;
+.two-column h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 55px;
+.two-column p {
+  color: var(--muted);
 }
 
-.about-grid p {
-    margin: 0 0 14px;
-}
-
-.values {
-    border-left: 1px solid var(--line);
-    padding-left: 25px;
-}
-
-.values h3 {
-    margin: 0 0 15px;
-    font-size: 16px;
-}
-
-.values dt {
-    font-weight: bold;
-    color: var(--accent);
-}
-
-.values dd {
-    margin: 3px 0 12px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-
-/* 취미 */
+/* interests */
 
 .interests-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px 30px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.interests-grid article {
-    border-bottom: 1px solid var(--line);
-    padding: 8px 0 15px;
+.interest-card {
+  padding: 18px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
 }
 
-.interests-grid h3 {
-    margin: 0 0 6px;
-    font-size: 16px;
+.interest-card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
 }
 
-.interests-grid p {
-    color: var(--muted);
-    font-size: 13px;
+.interest-card p {
+  color: var(--muted);
 }
 
-
-/* 미래 목표 */
-
-.future-title {
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--accent);
-    letter-spacing: -0.7px;
+.future-text {
+  font-size: 16px;
 }
 
-#future {
-    padding-bottom: 15px;
-}
-
-
-/* 연락처 */
+/* footer */
 
 footer {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    flex-wrap: wrap;
-
-    gap: 15px;
-    margin-top: 30px;
-    padding: 22px 0;
-    border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 28px 0 40px;
 }
 
 footer h2 {
-    font-size: 16px;
-    margin: 0 0 10px;
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
-.email-area {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+.email-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 #email {
-    font-size: 14px;
-    overflow-wrap: anywhere;
+  overflow-wrap: anywhere;
 }
 
 #copy-email {
-    padding: 4px 9px;
-    border: 1px solid var(--line);
-    background: transparent;
-    border-radius: 3px;
-    font-size: 12px;
-}
-
-#copy-email:hover {
-    background: var(--surface);
+  font-size: 12px;
+  padding: 6px 10px;
 }
 
 #copy-message {
-    font-size: 12px;
-    color: var(--accent);
-    min-height: 20px;
+  color: var(--accent);
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 12px;
 }
 
 .copyright {
-    font-family: Georgia, serif;
-    font-size: 12px;
-    color: var(--muted);
+  color: var(--muted);
+  font-size: 12px;
 }
 
-
-/* 맨 위로 이동 */
+/* back to top */
 
 #back-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-
-    display: grid;
-    place-items: center;
-
-    width: 36px;
-    height: 36px;
-
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: var(--background);
-
-    color: var(--accent);
-    font-size: 20px;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  font-size: 20px;
 }
 
-#back-top:hover {
-    background: var(--surface);
-    text-decoration: none;
-}
-
-
-/* 태블릿 */
+/* tablet */
 
 @media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+  }
 
-    nav {
-        gap: 15px;
-    }
+  .summary {
+    grid-template-columns: 1fr;
+  }
 
-    .hero {
-        gap: 25px;
-    }
-
-    .story {
-        padding: 0 14px;
-    }
-
-    .about-grid {
-        gap: 25px;
-    }
+  .two-column,
+  .interests-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-
-/* 모바일 */
+/* mobile */
 
 @media (max-width: 650px) {
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
 
-    .wrap {
-        width: 89%;
-    }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
 
-    header {
-        gap: 12px;
-    }
+  .hero-photo {
+    max-width: 240px;
+  }
 
-    nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-    }
+  .story dl {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
 
-    .hero {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
+  .story dt {
+    margin-top: 6px;
+  }
 
-    .hero h1 {
-        font-size: 35px;
-    }
-
-    .profile {
-        padding: 12px 0 0;
-        border-left: 0;
-        border-top: 1px solid var(--line);
-    }
-
-    .stories-grid,
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .story,
-    .story:first-child,
-    .story:last-child {
-        padding: 18px 0;
-        border-left: 0;
-    }
-
-    .story + .story {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-    }
-
-    .values {
-        padding-left: 0;
-        border-left: 0;
-    }
-
-    .interests-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px;
-    }
-
-    .lower {
-        margin-top: 28px;
-    }
-
-    #back-top {
-        bottom: 12px;
-        right: 12px;
-    }
+  #back-top {
+    right: 12px;
+    bottom: 12px;
+  }
 }
 
-
-/* 움직임 감소 설정 */
-
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+  html {
+    scroll-behavior: auto;
+  }
 }
