@@ -1,86 +1,33 @@
 
-/* =========================
-   1. 기본 색상 변수
-========================= */
+/* 기본 색상 */
 
 :root {
     color-scheme: light;
 
-    --accent: #7c3aed;
-    --accent-soft: #ede9fe;
-    --background: #f7f7fc;
-    --surface: #ffffff;
-    --text: #202033;
-    --muted: #686879;
-    --border: #e4e4ef;
-    --shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    --background: #f8f7f3;
+    --text: #292c30;
+    --muted: #64676b;
+    --accent: #435d78;
+    --line: #d8d7d1;
+    --surface: #eeede7;
 }
 
 
-/* =========================
-   2. 테마 색상
-========================= */
-
-body[data-color="purple"] {
-    --accent: #7c3aed;
-    --accent-soft: #ede9fe;
-}
-
-body[data-color="blue"] {
-    --accent: #2563eb;
-    --accent-soft: #dbeafe;
-}
-
-body[data-color="green"] {
-    --accent: #15803d;
-    --accent-soft: #dcfce7;
-}
-
-body[data-color="pink"] {
-    --accent: #db2777;
-    --accent-soft: #fce7f3;
-}
-
-
-/* =========================
-   3. 다크모드
-========================= */
+/* 다크모드 */
 
 body[data-theme="dark"] {
     color-scheme: dark;
 
-    --background: #121218;
-    --surface: #1e1e29;
-    --text: #f4f4f8;
-    --muted: #b7b7c9;
-    --border: #383847;
-    --shadow: none;
-}
-
-body[data-theme="dark"][data-color="purple"] {
-    --accent: #c4b5fd;
-    --accent-soft: #352653;
-}
-
-body[data-theme="dark"][data-color="blue"] {
-    --accent: #93c5fd;
-    --accent-soft: #203959;
-}
-
-body[data-theme="dark"][data-color="green"] {
-    --accent: #86efac;
-    --accent-soft: #203e2d;
-}
-
-body[data-theme="dark"][data-color="pink"] {
-    --accent: #f9a8d4;
-    --accent-soft: #4a253b;
+    --background: #1d2024;
+    --text: #e8e8e5;
+    --muted: #b5b8bd;
+    --accent: #a5bfdc;
+    --line: #41454a;
+    --surface: #292d32;
 }
 
 
-/* =========================
-   4. 전체 기본 스타일
-========================= */
+/* 전체 기본 설정 */
 
 * {
     box-sizing: border-box;
@@ -94,16 +41,18 @@ body {
     margin: 0;
     background: var(--background);
     color: var(--text);
+
     font-family: "Pretendard", "Noto Sans KR",
                  "Malgun Gothic", sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
 
-    transition: background 0.2s, color 0.2s;
+    font-size: 14px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 
 .wrap {
-    width: min(1200px, 94%);
+    width: min(1120px, 90%);
     margin: 0 auto;
 }
 
@@ -112,63 +61,65 @@ a {
     text-decoration: none;
 }
 
-button, select {
+a:hover {
+    text-decoration: underline;
+}
+
+button {
     font: inherit;
-    color: var(--text);
     cursor: pointer;
+    color: var(--text);
 }
 
-button, select, a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* 키보드 접근성 */
-:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 4px;
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
 }
 
 p {
-    overflow-wrap: anywhere;
+    margin: 8px 0;
 }
 
 section {
-    scroll-margin-top: 20px;
+    scroll-margin-top: 24px;
+}
+
+h1, h2, h3 {
+    line-height: 1.4;
 }
 
 
-/* =========================
-   5. 상단 메뉴
-========================= */
+/* 상단 메뉴 */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-    padding: 16px 0;
+
+    padding: 17px 0;
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
 }
 
 .brand {
+    font-family: Georgia, serif;
     font-size: 25px;
-    font-weight: 900;
+    font-weight: bold;
     color: var(--text);
-}
-
-.brand span {
-    color: var(--accent);
+    letter-spacing: -1px;
 }
 
 nav {
     display: flex;
+    gap: 28px;
     flex-wrap: wrap;
-    gap: 22px;
 }
 
 nav a {
     color: var(--muted);
-    font-weight: 600;
+    font-size: 13px;
 }
 
 nav a:hover {
@@ -177,49 +128,53 @@ nav a:hover {
 
 .controls {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 8px;
-}
-
-.controls button,
-.controls select {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 7px 12px;
-    border-radius: 9px;
-}
-
-.controls button:hover,
-.controls select:hover {
-    border-color: var(--accent);
-}
-
-.color-label {
-    display: flex;
     align-items: center;
-    gap: 7px;
+}
+
+.controls button {
+    min-width: 36px;
+    height: 32px;
+
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+
+    font-size: 13px;
+}
+
+.controls button:hover {
+    background: var(--surface);
+}
+
+#theme-toggle {
+    font-size: 21px;
+    line-height: 1;
 }
 
 
-/* =========================
-   6. 첫 화면
-========================= */
+/* 첫 화면 소개 */
 
 .hero {
     display: grid;
-    grid-template-columns: 1.7fr 1fr;
+    grid-template-columns: 2fr 1fr;
     align-items: center;
-    gap: 25px;
+    gap: 40px;
 
-    padding: 22px 0;
+    padding: 28px 0;
+}
+
+.greeting {
+    font-size: 14px;
+    color: var(--muted);
 }
 
 .hero h1 {
-    font-size: clamp(30px, 4vw, 48px);
+    margin: 10px 0 14px;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 700;
     letter-spacing: -2px;
-    line-height: 1.2;
-    margin: 8px 0 14px;
+    line-height: 1.22;
 }
 
 .hero h1 em {
@@ -227,321 +182,390 @@ nav a:hover {
     font-style: normal;
 }
 
-.hero p {
-    margin: 8px 0;
+.description {
+    max-width: 580px;
     color: var(--muted);
 }
 
-.eyebrow {
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-
 .profile {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: var(--shadow);
+    padding: 8px 0 8px 25px;
+    border-left: 1px solid var(--line);
 }
 
-.profile strong {
-    font-size: 22px;
+.small-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
 }
 
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
+.profile h2 {
+    font-size: 23px;
+    margin: 5px 0;
 }
 
-.tags span {
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-weight: 700;
+.profile p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.profile a {
+    display: inline-block;
+    margin-top: 8px;
     font-size: 12px;
+    text-decoration: underline;
 }
 
 
-/* =========================
-   7. 경험 카드
-========================= */
+/* 섹션 제목 */
 
 .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    border-top: 1px solid var(--line);
+    padding: 15px 0 10px;
+    margin-bottom: 8px;
 }
 
 .section-head h2 {
     margin: 0;
-    font-size: 23px;
+    font-size: 21px;
+    letter-spacing: -0.7px;
 }
 
-.section-head span {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 1px;
-}
 
-.grid {
+/* 경험 3개 */
+
+.stories-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
 }
 
-article {
+.story {
     min-width: 0;
-    background: var(--surface);
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    box-shadow: var(--shadow);
+    padding: 0 22px;
+    display: flex;
+    flex-direction: column;
 }
 
-article h3 {
-    margin: 6px 0 12px;
-    font-size: 17px;
-    line-height: 1.4;
+.story:first-child {
+    padding-left: 0;
 }
 
-article p {
-    margin: 8px 0;
-    font-size: 13px;
-    line-height: 1.6;
+.story:last-child {
+    padding-right: 0;
 }
 
-article b {
-    display: block;
+.story + .story {
+    border-left: 1px solid var(--line);
+}
+
+.number {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
     color: var(--accent);
-    margin-bottom: 2px;
+}
+
+.story h3 {
+    margin: 5px 0;
+    font-size: 19px;
+    letter-spacing: -0.5px;
+}
+
+.story-title {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 3px 0 12px;
+}
+
+dl {
+    margin: 0;
+}
+
+.story dt {
     font-size: 12px;
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.story dd {
+    font-size: 13px;
+    margin: 0 0 9px;
 }
 
 .evidence {
-    background: var(--accent-soft);
-    border-left: 3px solid var(--accent);
-    padding: 10px;
-    border-radius: 6px;
+    border-top: 1px solid var(--line);
+    padding-top: 9px;
+    margin-top: auto;
+
+    font-size: 13px;
+}
+
+.evidence strong {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.evidence p {
+    margin: 4px 0;
 }
 
 
-/* =========================
-   8. 가치관
-========================= */
+/* 자기소개와 가치관 */
 
 .lower {
-    margin-top: 32px;
+    margin-top: 38px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 55px;
+}
+
+.about-grid p {
+    margin: 0 0 14px;
 }
 
 .values {
-    margin-top: 15px;
-}
-
-.values article {
-    padding: 15px;
+    border-left: 1px solid var(--line);
+    padding-left: 25px;
 }
 
 .values h3 {
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+.values dt {
+    font-weight: bold;
     color: var(--accent);
 }
 
-.relationship {
-    padding: 15px;
-    background: var(--surface);
-    border-radius: 10px;
-}
-
-
-/* =========================
-   9. 취미
-========================= */
-
-.hobbies {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.hobbies > div {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 15px;
-    border-radius: 12px;
-}
-
-.hobbies p {
-    font-size: 12px;
+.values dd {
+    margin: 3px 0 12px;
     color: var(--muted);
-    margin: 6px 0 0;
+    font-size: 13px;
 }
 
 
-/* =========================
-   10. 미래 목표
-========================= */
+/* 취미 */
 
-.future {
-    background: var(--accent-soft);
-    border-radius: 18px;
-    padding: 25px;
-    text-align: center;
+.interests-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 30px;
 }
 
-.future h2 {
-    margin: 8px 0;
+.interests-grid article {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0 15px;
+}
+
+.interests-grid h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.interests-grid p {
+    color: var(--muted);
+    font-size: 13px;
 }
 
 
-/* =========================
-   11. 연락처
-========================= */
+/* 미래 목표 */
+
+.future-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: -0.7px;
+}
+
+#future {
+    padding-bottom: 15px;
+}
+
+
+/* 연락처 */
 
 footer {
-    text-align: center;
-    padding: 35px 0;
-    margin-top: 20px;
-    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-top: 30px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
 }
 
 footer h2 {
-    margin: 0 0 12px;
+    font-size: 16px;
+    margin: 0 0 10px;
 }
 
-footer a {
-    font-weight: 700;
+.email-area {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-footer p {
-    color: var(--muted);
-    font-size: 12px;
+#email {
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
 #copy-email {
-    display: block;
-    margin: 12px auto;
-    padding: 8px 18px;
-
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-    font-weight: 700;
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 3px;
+    font-size: 12px;
 }
 
 #copy-email:hover {
-    opacity: 0.8;
+    background: var(--surface);
 }
 
 #copy-message {
-    min-height: 20px;
+    font-size: 12px;
     color: var(--accent);
+    min-height: 20px;
+}
+
+.copyright {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    color: var(--muted);
 }
 
 
-/* =========================
-   12. 맨 위로 이동 버튼
-========================= */
+/* 맨 위로 이동 */
 
 #back-top {
     position: fixed;
-    right: 22px;
-    bottom: 22px;
+    bottom: 20px;
+    right: 20px;
 
-    width: 45px;
-    height: 45px;
     display: grid;
     place-items: center;
 
-    background: var(--surface);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: 50%;
+    width: 36px;
+    height: 36px;
 
-    font-size: 23px;
-    font-weight: bold;
-    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--background);
+
+    color: var(--accent);
+    font-size: 20px;
 }
 
 #back-top:hover {
-    background: var(--accent-soft);
+    background: var(--surface);
+    text-decoration: none;
 }
 
 
-/* =========================
-   13. 태블릿 화면
-========================= */
+/* 태블릿 */
 
-@media (max-width: 950px) {
+@media (max-width: 900px) {
 
-    header {
-        justify-content: center;
+    nav {
+        gap: 15px;
     }
 
     .hero {
-        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
-    .hobbies {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .story {
+        padding: 0 14px;
+    }
+
+    .about-grid {
+        gap: 25px;
     }
 }
 
 
-/* =========================
-   14. 모바일 화면
-========================= */
+/* 모바일 */
 
 @media (max-width: 650px) {
 
     .wrap {
-        width: 92%;
+        width: 89%;
     }
 
-    .grid {
-        grid-template-columns: 1fr;
+    header {
+        gap: 12px;
     }
 
     nav {
-        justify-content: center;
-        gap: 15px;
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .hero h1 {
-        font-size: 32px;
+        font-size: 35px;
     }
 
-    .controls {
-        justify-content: center;
+    .profile {
+        padding: 12px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
     }
 
-    .section-head h2 {
-        font-size: 20px;
+    .stories-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story,
+    .story:first-child,
+    .story:last-child {
+        padding: 18px 0;
+        border-left: 0;
+    }
+
+    .story + .story {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .values {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .lower {
+        margin-top: 28px;
     }
 
     #back-top {
-        right: 12px;
         bottom: 12px;
+        right: 12px;
     }
 }
 
 
-/* 움직임을 줄이도록 설정한 사용자 배려 */
+/* 움직임 감소 설정 */
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-
-    body {
-        transition: none;
     }
 }
